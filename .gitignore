@@ -1,0 +1,20 @@
+# Node
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# Build files
+build/
+
+# WordPress
+.wordpress-org/
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log

@@ -1,0 +1,107 @@
+.mini-mc-form-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.mini-mc-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 30px;
+    background: var(--light-3, #ebebeb);
+    border-radius: 8px;
+
+    .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--contrast-2, #454545);
+        }
+
+        input[type="email"],
+        input[type="text"] {
+            padding: 10px 12px;
+            border: 2px solid var(--light-2, #d9d9d9);
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+
+            &:focus {
+                outline: none;
+                border-color: var(--accent, #ff6633);
+            }
+        }
+
+        &.form-checkbox {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+
+            label {
+                font-size: 13px;
+                font-weight: 400;
+                margin: 0;
+            }
+
+            input[type="checkbox"] {
+                width: 18px;
+                height: 18px;
+                cursor: pointer;
+                accent-color: var(--accent, #ff6633);
+            }
+        }
+    }
+
+    button[type="submit"] {
+        grid-column: 1 / -1;
+        padding: 12px 30px;
+        background: var(--accent, #ff6633);
+        color: var(--light-1, #ffffff);
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+            background: darken(#ff6633, 8%);
+            transform: translateY(-1px);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+    }
+
+    .form-message {
+        grid-column: 1 / -1;
+        padding: 12px;
+        border-radius: 4px;
+        font-size: 14px;
+        text-align: center;
+
+        &.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        &.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    }
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
+}
